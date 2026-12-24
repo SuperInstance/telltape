@@ -48,7 +48,7 @@ licences are never bundled — see
 ## Quickstart
 
 Prerequisites: Rust (1.85+), Python 3 with the ingest's deps,
-and ffmpeg only if you index video files.
+and ffmpeg (with ffprobe) only if you index video files.
 
 ```sh
 cargo build --release
@@ -58,7 +58,8 @@ python3 -m venv .venv && .venv/bin/pip install -r crates/telltape/requirements.t
 (Keep the venv active — or call `.venv/bin/python3` wherever
 the configs below say `python3` — so the ingest finds its
 deps. A venv, not a system pip install: modern distributions
-refuse the latter, PEP 668.)
+refuse the latter, PEP 668. `. .venv/bin/activate` does it
+for the current shell.)
 
 **See it work — the staged acceptance** (real-photo fixtures
 bundled in the repo; a scene cut, an object appearing, then
@@ -116,8 +117,23 @@ double; add `embed_url = http://…/embed` (plus `embed_dim`,
 with a real embedder.
 
 **Watch a live source:** write an `ingest_cmd` for the
-`shot`/`mjpeg` sources (see `ingest/ingest.py --help`) and run
-`telltape watch`. Camera-specific recipes live with the origin
+`shot`/`mjpeg` sources (see
+`python3 crates/telltape/ingest/ingest.py --help`) and run
+`telltape watch`:
+
+```sh
+cat > live.conf <<'EOF'
+stream_id = porch
+ledger_dir = ledger-porch
+ingest_cmd = python3 crates/telltape/ingest/ingest.py --source shot --url http://CAMERA:8080/shot.jpg
+EOF
+./target/release/telltape watch --config live.conf
+```
+
+(Put your camera's address in place of `CAMERA:8080`. With no
+`--embedder` this is the test double again: add `--embedder
+http --embed-url ...` to the `ingest_cmd` for real perception.)
+Camera-specific recipes live with the origin
 project's records; the source interface is the four sources
 the ingest implements.
 
@@ -154,15 +170,24 @@ row also prints its epoch, which no zone can move.
 - [docs/CONFIG.md](docs/CONFIG.md) — every config key and
   its default: the run, the embedder, the decision, footage
   indexing.
+- [docs/prior-work.md](docs/prior-work.md) — what published
+  work says about the fixed pixel gate and the scoring, and
+  ideas to try.
 - [BUILD-LOG.md](BUILD-LOG.md) — how this extraction was
   built: decisions, dead ends, numbers, in the body of the work.
 
 ## Proving it
 
+With the venv active (some tests run the Python ingest):
+
 ```sh
 cargo test --workspace            # cascade, rings, ledger, parity, freshness, index
 python3 crates/telltape/prove_fixtures.py   # gate layer, cold, no embedder
+sh crates/telltape/acceptance.sh  # the staged run, expected vs measured
 ```
+
+CI runs these on every pull request, plus formatting, clippy
+and a build and test on Rust 1.85.
 
 Layer honesty: the fixture script proves the diff *gate*; the
 staged run above proves the *verdict* layer through a test

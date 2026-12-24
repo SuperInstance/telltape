@@ -16,11 +16,10 @@ were mocks. See `src/lib.rs` for the claim-by-claim table.
 From **this crate's directory** (`crates/rolling-substrate-core/`):
 
 ```sh
-cargo test   # 32 tests, this crate only (27 unit + 5 randomised property
-             # tests in tests/properties.rs)
-             # (from the repository root, cargo test runs the whole
-             # workspace suite — 75 tests at the time of the 2026-11-01
-             # hardening pass; see HARDENING.md)
+cargo test   # this crate only: unit tests plus the property, ring and
+             # allocation tests in tests/
+             # (from the repository root, add --workspace for the whole
+             # suite; see HARDENING.md)
 ```
 
 On the Thor over SSH, first:
