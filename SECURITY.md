@@ -30,9 +30,8 @@ it as occupancy metadata: not nothing, and not footage.
 
 ## Reporting
 
-This repository is prepared for publication; until it is
-public, report vulnerabilities to the maintainers of the
-origin project (SI-Thor/rolling-perception) through its
-private channels. Once public, use the repository's private
-vulnerability reporting. Please do not file public issues for
-unpatched vulnerabilities.
+Use this repository's private vulnerability reporting (the
+Security tab) if it is offered there. If it is not, open an
+issue that asks for a private contact and says nothing about
+the vulnerability itself. Please do not file public details
+of unpatched vulnerabilities.

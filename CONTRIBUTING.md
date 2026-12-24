@@ -31,11 +31,13 @@ how the tool this was extracted from got its clutter.
 ## Running the battery
 
 ```sh
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r crates/telltape/requirements.txt   # for the ingest
 cargo test --workspace
 cargo clippy --workspace --all-targets   # zero warnings is the bar
 cargo fmt --all --check
 python3 crates/telltape/prove_fixtures.py
-pip install -r crates/telltape/requirements.txt   # for the ingest
+sh crates/telltape/acceptance.sh
 ```
 
 The staged end-to-end acceptance (README quickstart) should

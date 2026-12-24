@@ -59,16 +59,16 @@ inventing frames.
 
 ## Usage
 
-```sh
-export PATH=$HOME/.cargo/bin:$PATH   # cargo is off the default PATH on our boxes
-cargo test                            # 8 tests, ground-truth fixture at 256- and 1280-dim
+This crate is a library; it has no binary of its own. The service that
+runs it is `telltape` (see the repository README). From the repository
+root:
 
-cargo run --release -- --make-fixture fixtures/harbor-fixture-1280.jsonl --dim 1280
-cargo run --release -- fixtures/harbor-fixture-1280.jsonl \
-    --out verdicts.jsonl --truth fixtures/harbor-fixture-1280.jsonl.truth.jsonl
-cargo run --release -- --compare all.jsonl changed.jsonl
+```sh
+cargo test -p harbor-watch     # ground-truth fixture at 256- and 1280-dim
 ```
 
-The driver schema, fixture script, and ground truth are documented in
-`src/record.rs` and `src/fixture.rs`. The fixture is deterministic
-(seeded SplitMix64), so its ground truth is regenerable anywhere.
+The fixture builder, the ablation harness (`ablation::evaluate`) and the
+strategy comparison are functions in `src/fixture.rs` and
+`src/ablation.rs`, exercised by `tests/harbor.rs`. The record schema is in
+`src/record.rs`. The fixture is deterministic (seeded SplitMix64), so its
+ground truth is regenerable anywhere.

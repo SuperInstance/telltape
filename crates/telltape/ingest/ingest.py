@@ -74,9 +74,20 @@ to the previous one, so the service can tell a frozen source from a
 quiet scene (the soak incident — see docs/EXAMPLES.md E3).
 """
 import argparse, glob, hashlib, io, json, os, subprocess, sys, tempfile, time
-import numpy as np
-import requests
-from PIL import Image
+
+try:
+    import numpy as np
+    import requests
+    from PIL import Image
+except ImportError as e:
+    _req = os.path.normpath(os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), os.pardir,
+        "requirements.txt"))
+    sys.exit(
+        f"ingest: missing Python dependency ({e}). "
+        f"Install the ingest's deps into a venv and keep it active:\n"
+        f"  python3 -m venv .venv && . .venv/bin/activate && "
+        f"pip install -r {_req}")
 
 # The tile grid is configurable (config keys grid_rows/grid_cols on
 # the Rust side, --grid RxC here); 4x4 is the default — every
