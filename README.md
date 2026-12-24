@@ -170,6 +170,9 @@ row also prints its epoch, which no zone can move.
 - [docs/CONFIG.md](docs/CONFIG.md) — every config key and
   its default: the run, the embedder, the decision, footage
   indexing.
+- [docs/prior-work.md](docs/prior-work.md) — what published
+  work says about the fixed pixel gate and the scoring, and
+  ideas to try.
 - [BUILD-LOG.md](BUILD-LOG.md) — how this extraction was
   built: decisions, dead ends, numbers, in the body of the work.
 
